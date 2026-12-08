@@ -1,0 +1,9 @@
+# Fotot që ngarkon admini nuk futen në repo (mbahet vetëm index.html që bllokon listimin e dosjes)
+/uploads/*
+!/uploads/index.html
+
+# Skedarë të sistemit dhe të editorëve
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
