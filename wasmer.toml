@@ -1,0 +1,16 @@
+# Paketimi për Wasmer: PHP + kodi i aplikacionit.
+# Nëse deploy-i ankohet për këtë skedar, fshije (dhe app.yaml mbetet) - Wasmer
+# e njeh vetë projektin PHP.
+[dependencies]
+"php/php" = "=8.3.4"
+
+[fs]
+"/app/" = "."
+
+[[command]]
+name = "run"
+module = "php/php:php"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-t", "/app", "-S", "localhost:8080"]

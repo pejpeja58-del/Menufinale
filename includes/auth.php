@@ -8,6 +8,7 @@ require_once __DIR__ . '/functions.php';
 
 function is_logged_in(): bool
 {
+    ensure_session();
     return !empty($_SESSION['admin_id']);
 }
 
@@ -26,6 +27,7 @@ function attempt_login(string $username, string $password): bool
     $admin = $stmt->fetch();
 
     if ($admin && password_verify($password, $admin['password_hash'])) {
+        ensure_session();
         session_regenerate_id(true);             // ID e re e sesionit pas hyrjes
         $_SESSION['admin_id']       = (int)$admin['id'];
         $_SESSION['admin_username'] = $admin['username'];
@@ -38,6 +40,7 @@ function attempt_login(string $username, string $password): bool
 
 function logout(): void
 {
+    ensure_session();
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $p = session_get_cookie_params();

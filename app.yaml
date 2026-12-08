@@ -1,0 +1,20 @@
+# Konfigurimi për Wasmer Edge  (https://docs.wasmer.io/edge)
+kind: wasmer.io/App.v0
+name: menufinale
+package: .
+
+# Kërko një bazë MySQL të menaxhuar. Wasmer vendos vetë DB_HOST, DB_PORT,
+# DB_NAME, DB_USERNAME, DB_PASSWORD - config.php i lexon automatikisht.
+capabilities:
+  database:
+    engine: mysql
+
+# Bazat e të dhënave janë (aktualisht) vetëm në këtë rajon.
+locality:
+  regions:
+    - fr-roub1
+
+# Opsionale: ndrysho tekstet e restorantit pa prekur kodin.
+env:
+  SITE_NAME: "Restorant Bella"
+  # INSTALL_TOKEN: "vendos-një-kod-të-fshehtë"   # mbron /install.php deri sa të krijosh adminin
